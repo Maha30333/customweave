@@ -310,6 +310,143 @@ body.custom-background { background-color: #F7F3EA; }
 </style>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 				<link rel="profile" href="http://gmpg.org/xfn/11">
+<style>
+/* 1. Desktop Menu (Horizontal Line) */
+@media (min-width: 1025px) {
+    .ekit-wid-con .elementskit-navbar-nav,
+    .elementskit-navbar-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 28px !important;
+    }
+
+    .ekit-wid-con .elementskit-navbar-nav > li,
+    .elementskit-navbar-nav > li {
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: inline-block !important;
+    }
+
+    .ekit-wid-con .elementskit-navbar-nav > li > a,
+    .elementskit-navbar-nav > li > a {
+        text-decoration: none !important;
+        color: #000000 !important;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+        display: block !important;
+        padding: 10px 5px !important;
+    }
+
+    .ekit-wid-con .elementskit-navbar-nav > li.active > a,
+    .ekit-wid-con .elementskit-navbar-nav > li > a:hover {
+        color: #7a7a7a !important;
+    }
+
+    .elementskit-menu-hamburger,
+    .elementskit-nav-identity-panel,
+    .elementskit-menu-overlay {
+        display: none !important;
+    }
+}
+
+/* 2. Mobile & Tablet Menu (Hidden Drawer until Clicked) */
+@media (max-width: 1024px) {
+    /* Hamburger Button Style */
+    .elementskit-menu-hamburger {
+        display: inline-flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background: #000000 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 10px 12px !important;
+        cursor: pointer !important;
+        z-index: 999 !important;
+    }
+
+    .elementskit-menu-hamburger .elementskit-menu-hamburger-icon {
+        display: block !important;
+        width: 22px !important;
+        height: 2px !important;
+        background-color: #ffffff !important;
+        margin: 3px 0 !important;
+    }
+
+    /* Hide Menu Drawer by Default */
+    .elementskit-menu-container {
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important;
+        width: 280px !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        background-color: #f7f3ea !important;
+        z-index: 99999 !important;
+        padding: 25px 20px !important;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.15) !important;
+        transition: right 0.3s ease-in-out !important;
+        overflow-y: auto !important;
+    }
+
+    /* Show Menu Drawer when Active */
+    .elementskit-menu-container.active {
+        right: 0 !important;
+    }
+
+    .elementskit-navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        list-style: none !important;
+        padding: 20px 0 !important;
+        margin: 0 !important;
+        gap: 15px !important;
+        width: 100% !important;
+    }
+
+    .elementskit-navbar-nav > li {
+        list-style: none !important;
+        width: 100% !important;
+        border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+        padding-bottom: 10px !important;
+    }
+
+    .elementskit-navbar-nav > li > a {
+        text-decoration: none !important;
+        color: #000000 !important;
+        font-size: 18px !important;
+        font-weight: 500 !important;
+        display: block !important;
+    }
+
+    /* Close (X) Button inside Mobile Menu */
+    .elementskit-nav-identity-panel {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        margin-bottom: 15px !important;
+    }
+
+    .elementskit-menu-close {
+        background: #000000 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 6px !important;
+        padding: 6px 12px !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+    }
+}
+</style>
+
 		</head>
 
 <body class="home wp-singular page-template page-template-elementor_header_footer page page-id-12 custom-background wp-embed-responsive wp-theme-woostify theme-woostify woocommerce-no-js site-normal-container has-header-layout-1 no-sidebar disabled-icon-add-cart-button has-gallery-slider-layout ajax-single-add-to-cart elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-12">
@@ -3038,5 +3175,37 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 			});
 		</script>
 		
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const hamburger = document.querySelector(".elementskit-menu-hamburger");
+    const menuContainer = document.querySelector(".elementskit-menu-container");
+    const closeBtn = document.querySelector(".elementskit-menu-close");
+
+    if (hamburger && menuContainer) {
+        hamburger.addEventListener("click", function (e) {
+            e.preventDefault();
+            menuContainer.classList.add("active");
+        });
+    }
+
+    if (closeBtn && menuContainer) {
+        closeBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            menuContainer.classList.remove("active");
+        });
+    }
+
+    // Menu link par click karne par mobile menu band ho jaye
+    const navLinks = document.querySelectorAll(".elementskit-navbar-nav a");
+    navLinks.forEach(link => {
+        link.addEventListener("click", function () {
+            if (menuContainer) {
+                menuContainer.classList.remove("active");
+            }
+        });
+    });
+});
+</script>
+
 </body>
 </html>
